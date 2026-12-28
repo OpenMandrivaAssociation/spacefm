@@ -1,7 +1,7 @@
 Summary:	A multi-panel tabbed file manager
 Name:		spacefm
 Version:	1.0.6
-Release:	2
+Release:	3
 License:	GPLv3+
 Group:		File tools
 Url:		https://ignorantguru.github.io/spacefm/
