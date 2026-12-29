@@ -59,6 +59,11 @@ device manager, customizable menu system, and bash integration.
 
 %build
 #autoreconf -fiv
+# Autoconf 2.73 enables C23 when cc accepts it. spacefm uses empty
+# parameter lists and a variable named bool, which C23 rejects.
+export ac_cv_prog_cc_c23=no
+CFLAGS="${CFLAGS:-%{build_cflags}} -std=gnu17"
+export CFLAGS
 %configure --with-gtk3
 %make_build
 
