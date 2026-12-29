@@ -13,6 +13,9 @@ Patch1:		spacefm-1.0.6-fix_link.patch
 #Patch2:		https://github.com/IgnorantGuru/spacefm/commit/169338091100045316f5cb5ad22c4af748efdd2f.patch
 # (fedora)
 Patch4:		spacefm-1.0.5-force-x11-backend.patch
+# GLib 2.56+ makes g_object_ref() return the argument type. G_OBJECT()
+# turns that into GObject *, which no longer converts to the real type.
+Patch5:		spacefm-glib-object-ref.patch
 
 BuildRequires:	autoconf
 BuildRequires:	automake
