@@ -68,10 +68,13 @@ export ac_cv_prog_cc_c23=no
 CFLAGS="${CFLAGS:-%{build_cflags}} -std=gnu17"
 export CFLAGS
 %configure --with-gtk3
-%make_build
+# The generated libtool script is GNU libtool 2.5.4 driving slibtool's
+# ltmain.sh. Its --mode=link exits 0 without producing the program, so
+# automake then skips installing it.
+%make_build LIBTOOL=slibtool
 
 %install
-%make_install
+%make_install LIBTOOL=slibtool
 
 # for configs
 mkdir -p %{buildroot}%{_sysconfdir}/%{name}/
